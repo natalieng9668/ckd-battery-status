@@ -634,9 +634,9 @@ function exportPNG() {
       <div class="report-label">Inbound Shipment Report</div>
       <div class="report-title">CKD China Battery Shipment Status</div>
       <div class="report-meta">
-        <span class="meta-chip">Updated <strong>16 Dec 2026</strong></span>
-        <span class="meta-chip"><strong>5</strong> Active Shipments</span>
-        <span class="meta-chip"><strong>25,235</strong> Units in Pipeline</span>
+        <span class="meta-chip">Updated <strong>19 Dec 2026</strong></span>
+        <span class="meta-chip"><strong>7</strong> Active Shipments</span>
+        <span class="meta-chip"><strong>31,987</strong> Units in Pipeline</span>
       </div>
     </div>
   </div>
@@ -691,20 +691,11 @@ function exportPNG() {
       <thead>
         <tr class="matrix-hdr-top">
           <th rowspan="2" class="matrix-sku-hdr">SKU / Model</th>
-          <th colspan="5" class="matrix-ships-span">Incoming by Shipment</th>
+          <th colspan="7" class="matrix-ships-span">Incoming by Shipment</th>
           <th rowspan="2" class="matrix-total-hdr">Total<br>Incoming<br>Cells</th>
           <th rowspan="2" class="matrix-notes-hdr">Customer / Notes</th>
         </tr>
         <tr class="matrix-hdr-sub">
-            <th class="ship-col arrived-col">
-              <div class="scol-id">S#63</div>
-              <div class="scol-status arrived-lbl">En Route to MY</div>
-              <div class="scol-date-row"><span class="scol-date-label">PO Ref.</span><span class="scol-date-val">CKD 2026-14</span></div>
-              <div class="scol-date-row"><span class="scol-date-label">Fac Ready</span><span class="scol-date-val">20 Nov 2026</span></div>
-              <div class="scol-date-row"><span class="scol-date-label">Vessel ETD</span><span class="scol-date-val">27 Nov 2026</span></div>
-              <div class="scol-date-row"><span class="scol-date-label">ETA Port KL</span><span class="scol-date-val">06 Nov 2026</span></div>
-              <div class="scol-date-row scol-date-eta"><span class="scol-date-label">ETA CKD</span><span class="scol-date-val">13 Nov 2026</span></div>
-            </th>
             <th class="ship-col transit-col">
               <div class="scol-id">S#64</div>
               <div class="scol-status transit-lbl">At China Port</div>
@@ -741,6 +732,33 @@ function exportPNG() {
               <div class="scol-date-row"><span class="scol-date-label">ETA Port KL</span><span class="scol-date-val">TBC</span></div>
               <div class="scol-date-row scol-date-eta"><span class="scol-date-label">ETA CKD</span><span class="scol-date-val">TBC</span></div>
             </th>
+            <th class="ship-col factory-col">
+              <div class="scol-id">S#68</div>
+              <div class="scol-status factory-lbl">At Factory</div>
+              <div class="scol-date-row"><span class="scol-date-label">PO Ref.</span><span class="scol-date-val">CKD 2026-17</span></div>
+              <div class="scol-date-row"><span class="scol-date-label">Fac Ready</span><span class="scol-date-val">20 Jan 2027</span></div>
+              <div class="scol-date-row"><span class="scol-date-label">Vessel ETD</span><span class="scol-date-val">TBC</span></div>
+              <div class="scol-date-row"><span class="scol-date-label">ETA Port KL</span><span class="scol-date-val">TBC</span></div>
+              <div class="scol-date-row scol-date-eta"><span class="scol-date-label">ETA CKD</span><span class="scol-date-val">TBC</span></div>
+            </th>
+            <th class="ship-col factory-col">
+              <div class="scol-id">S#69</div>
+              <div class="scol-status factory-lbl">At Factory</div>
+              <div class="scol-date-row"><span class="scol-date-label">PO Ref.</span><span class="scol-date-val">CKD 2026-17</span></div>
+              <div class="scol-date-row"><span class="scol-date-label">Fac Ready</span><span class="scol-date-val">20 Jan 2027</span></div>
+              <div class="scol-date-row"><span class="scol-date-label">Vessel ETD</span><span class="scol-date-val">TBC</span></div>
+              <div class="scol-date-row"><span class="scol-date-label">ETA Port KL</span><span class="scol-date-val">TBC</span></div>
+              <div class="scol-date-row scol-date-eta"><span class="scol-date-label">ETA CKD</span><span class="scol-date-val">TBC</span></div>
+            </th>
+            <th class="ship-col factory-col">
+              <div class="scol-id">S#70</div>
+              <div class="scol-status factory-lbl">At Factory</div>
+              <div class="scol-date-row"><span class="scol-date-label">PO Ref.</span><span class="scol-date-val">CKD 2026-18</span></div>
+              <div class="scol-date-row"><span class="scol-date-label">Fac Ready</span><span class="scol-date-val">20 Jan 2027</span></div>
+              <div class="scol-date-row"><span class="scol-date-label">Vessel ETD</span><span class="scol-date-val">TBC</span></div>
+              <div class="scol-date-row"><span class="scol-date-label">ETA Port KL</span><span class="scol-date-val">TBC</span></div>
+              <div class="scol-date-row scol-date-eta"><span class="scol-date-label">ETA CKD</span><span class="scol-date-val">TBC</span></div>
+            </th>
           </tr>
       </thead>
       <tbody id="matrix-tbody"></tbody>
@@ -766,47 +784,6 @@ function exportPNG() {
 
   <div class="ships-grid">
 
-      <div class="ship-card status-arrived">
-        <div class="ship-head">
-          <div><div class="ship-id">S#63</div><div class="ship-po">CKD 2026-14</div></div>
-          <span class="status-pill arrived">En route to MY</span>
-        </div>
-        <div class="tl-wrap"><div class="tl">
-            <div class="tl-track"><div class="tl-fill" style="width:90%"></div></div>
-            <div class="tl-step"><div class="tl-dot done"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tl-lbl done">At Factory</div></div>
-            <div class="tl-step"><div class="tl-dot done"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tl-lbl done">En Route to<br>China Port</div></div>
-            <div class="tl-step"><div class="tl-dot done"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tl-lbl done">At China<br>Port</div></div>
-            <div class="tl-step"><div class="tl-dot active"><svg viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="2.5" fill="#fff"/></svg></div><div class="tl-lbl active">En Route<br>to MY</div></div>
-            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">Port Klang</div></div>
-          </div></div>
-        <div class="ship-meta">
-          <div class="meta-item"><span class="meta-key">ETA CKD</span><span class="meta-val eta">13 Nov 2026</span></div>
-          <div class="meta-item"><span class="meta-key">Size</span><span class="meta-val">59 cnts</span></div>
-          <div class="meta-item"><span class="meta-key">Total Cells</span><span class="meta-val">7,939</span></div>
-        </div>
-        <div class="ship-notes">Vessel ETD 27 Nov 2026 · EVER VERVE  V.2105-017S · ETA Port Klang 06 Nov 2026</div>
-        <button class="items-toggle" onclick="toggleItems(this)">
-          <span>11 SKUs · 7,939 cells total</span>
-          <svg class="toggle-arr" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="items-body">
-          <table class="items-tbl"><thead><tr><th>SKU</th><th>Customer / Notes</th><th>Qty</th></tr></thead>
-            <tbody>
-              <tr><td><span class="sku-badge">KAP 1</span></td><td>—</td><td>2,000</td></tr>
-              <tr><td><span class="sku-badge">KAP 2</span></td><td>—</td><td>2,000</td></tr>
-              <tr><td><span class="sku-badge">KAP 3</span></td><td><div class="note-txt">Active - Intutive = 174 cells; G-Power = 174 cells; EPE - Sarawak = 174 cells; Others = 778 cells</div></td><td>1,300</td></tr>
-              <tr><td><span class="sku-badge">KAP 5</span></td><td><div class="note-txt">Carpeton - Vitagen = 87 cells; Lotus - NXP = 96 cells</div></td><td>200</td></tr>
-              <tr><td><span class="sku-badge">KAP 6</span></td><td><div class="note-txt">Active - TF AMD = 174 cells; Savelite = 87 cells</div></td><td>300</td></tr>
-              <tr><td><span class="sku-badge">KAP 35</span></td><td><div class="note-txt">CBH - Mega Steel, Banting</div></td><td>174</td></tr>
-              <tr><td><span class="sku-badge">L30P</span></td><td>—</td><td>180</td></tr>
-              <tr><td><span class="sku-badge">KPX 20</span></td><td>—</td><td>420</td></tr>
-              <tr><td><span class="sku-badge">KPX 30</span></td><td>—</td><td>525</td></tr>
-              <tr><td><span class="sku-badge">KPX 40</span></td><td>—</td><td>525</td></tr>
-              <tr><td><span class="sku-badge">KPX 120</span></td><td>—</td><td>315</td></tr>
-            </tbody></table>
-        </div>
-      </div>
-
       <div class="ship-card status-transit">
         <div class="ship-head">
           <div><div class="ship-id">S#64</div><div class="ship-po">CKD 2026-14</div></div>
@@ -823,11 +800,11 @@ function exportPNG() {
         <div class="ship-meta">
           <div class="meta-item"><span class="meta-key">ETA CKD</span><span class="meta-val eta">TBC</span></div>
           <div class="meta-item"><span class="meta-key">Size</span><span class="meta-val">56 ctns</span></div>
-          <div class="meta-item"><span class="meta-key">Total Cells</span><span class="meta-val">2,434</span></div>
+          <div class="meta-item"><span class="meta-key">Total Cells</span><span class="meta-val">2,461</span></div>
         </div>
         <div class="ship-notes">Vessel ETD 20 Dec 2026</div>
         <button class="items-toggle" onclick="toggleItems(this)">
-          <span>8 SKUs · 2,434 cells total</span>
+          <span>10 SKUs · 2,461 cells total</span>
           <svg class="toggle-arr" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="items-body">
@@ -841,6 +818,8 @@ function exportPNG() {
               <tr><td><span class="sku-badge">KPX 70</span></td><td>—</td><td>525</td></tr>
               <tr><td><span class="sku-badge">KPX 140</span></td><td><div class="note-txt">Express Mission - CDC Terengganu = 105 cells</div></td><td>105</td></tr>
               <tr><td><span class="sku-badge">KPX 210</span></td><td><div class="note-txt">SIME Darby Industrial</div></td><td>126</td></tr>
+              <tr><td><span class="sku-badge">KPX 120</span></td><td><div class="note-txt">Free replacement</div></td><td>14</td></tr>
+              <tr><td><span class="sku-badge">KPX 130</span></td><td><div class="note-txt">Free replacement</div></td><td>13</td></tr>
             </tbody></table>
         </div>
       </div>
@@ -962,6 +941,118 @@ function exportPNG() {
             </tbody></table>
         </div>
       </div>
+
+      <div class="ship-card status-factory">
+        <div class="ship-head">
+          <div><div class="ship-id">S#68</div><div class="ship-po">CKD 2026-17</div></div>
+          <span class="status-pill factory">Production in progress</span>
+        </div>
+        <div class="tl-wrap"><div class="tl">
+            <div class="tl-track"><div class="tl-fill" style="width:17%"></div></div>
+            <div class="tl-step"><div class="tl-dot active"><svg viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="2.5" fill="#fff"/></svg></div><div class="tl-lbl active">At Factory</div></div>
+            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">En Route to<br>China Port</div></div>
+            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">At China<br>Port</div></div>
+            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">En Route<br>to MY</div></div>
+            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">Port Klang</div></div>
+          </div></div>
+        <div class="ship-meta">
+          <div class="meta-item"><span class="meta-key">ETA CKD</span><span class="meta-val eta">TBC</span></div>
+          <div class="meta-item"><span class="meta-key">Size</span><span class="meta-val">55 ctns</span></div>
+          <div class="meta-item"><span class="meta-key">Total Cells</span><span class="meta-val">8,025</span></div>
+        </div>
+        <div class="ship-notes">Production in progress</div>
+        <button class="items-toggle" onclick="toggleItems(this)">
+          <span>9 SKUs · 8,025 cells total</span>
+          <svg class="toggle-arr" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="items-body">
+          <table class="items-tbl"><thead><tr><th>SKU</th><th>Customer / Notes</th><th>Qty</th></tr></thead>
+            <tbody>
+              <tr><td><span class="sku-badge">KAP 1</span></td><td>—</td><td>3,000</td></tr>
+              <tr><td><span class="sku-badge">KAP 2</span></td><td>—</td><td>1,750</td></tr>
+              <tr><td><span class="sku-badge">KAP 3</span></td><td><div class="note-txt">One Ocean - Sungai Rasau</div></td><td>1,000</td></tr>
+              <tr><td><span class="sku-badge">KAP 4</span></td><td><div class="note-txt">One Ocean - Sungai Rasau</div></td><td>750</td></tr>
+              <tr><td><span class="sku-badge">KAP 6</span></td><td><div class="note-txt">ILR = 87 cells; EATON Open DC = 87 cells; CEC Infineon = 48 cells</div></td><td>261</td></tr>
+              <tr><td><span class="sku-badge">KAP 8</span></td><td><div class="note-txt">CBH - Deep Source DC</div></td><td>348</td></tr>
+              <tr><td><span class="sku-badge">KAP 10</span></td><td><div class="note-txt">SK Power - Siliconware = 261 cells; Okiye - TF AMD = 48 cells; LEAPCO - Inisiatif = 174 cells</div></td><td>567</td></tr>
+              <tr><td><span class="sku-badge">KAP 13</span></td><td><div class="note-txt">Active - ZICHEN 33kV - 2nd Lot</div></td><td>175</td></tr>
+              <tr><td><span class="sku-badge">KAP 15</span></td><td><div class="note-txt">Okiye - TF AMD, Penang</div></td><td>174</td></tr>
+            </tbody></table>
+        </div>
+      </div>
+
+      <div class="ship-card status-factory">
+        <div class="ship-head">
+          <div><div class="ship-id">S#69</div><div class="ship-po">CKD 2026-17</div></div>
+          <span class="status-pill factory">Production in progress</span>
+        </div>
+        <div class="tl-wrap"><div class="tl">
+            <div class="tl-track"><div class="tl-fill" style="width:17%"></div></div>
+            <div class="tl-step"><div class="tl-dot active"><svg viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="2.5" fill="#fff"/></svg></div><div class="tl-lbl active">At Factory</div></div>
+            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">En Route to<br>China Port</div></div>
+            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">At China<br>Port</div></div>
+            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">En Route<br>to MY</div></div>
+            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">Port Klang</div></div>
+          </div></div>
+        <div class="ship-meta">
+          <div class="meta-item"><span class="meta-key">ETA CKD</span><span class="meta-val eta">TBC</span></div>
+          <div class="meta-item"><span class="meta-key">Size</span><span class="meta-val">55 ctns</span></div>
+          <div class="meta-item"><span class="meta-key">Total Cells</span><span class="meta-val">4,215</span></div>
+        </div>
+        <div class="ship-notes">Production in progress</div>
+        <button class="items-toggle" onclick="toggleItems(this)">
+          <span>6 SKUs · 4,215 cells total</span>
+          <svg class="toggle-arr" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="items-body">
+          <table class="items-tbl"><thead><tr><th>SKU</th><th>Customer / Notes</th><th>Qty</th></tr></thead>
+            <tbody>
+              <tr><td><span class="sku-badge">KPX 20</span></td><td>—</td><td>630</td></tr>
+              <tr><td><span class="sku-badge">KPX 30</span></td><td><div class="note-txt">Express Mission = 399 cells</div></td><td>840</td></tr>
+              <tr><td><span class="sku-badge">KPX 40</span></td><td>—</td><td>630</td></tr>
+              <tr><td><span class="sku-badge">KPX 50</span></td><td>—</td><td>525</td></tr>
+              <tr><td><span class="sku-badge">KPX 70</span></td><td><div class="note-txt">Express Mission = 84 cells</div></td><td>630</td></tr>
+              <tr><td><span class="sku-badge">KPX 190</span></td><td><div class="note-txt">AOE - YTL 3.2</div></td><td>960</td></tr>
+            </tbody></table>
+        </div>
+      </div>
+
+      <div class="ship-card status-factory">
+        <div class="ship-head">
+          <div><div class="ship-id">S#70</div><div class="ship-po">CKD 2026-18</div></div>
+          <span class="status-pill factory">Production in progress</span>
+        </div>
+        <div class="tl-wrap"><div class="tl">
+            <div class="tl-track"><div class="tl-fill" style="width:17%"></div></div>
+            <div class="tl-step"><div class="tl-dot active"><svg viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="2.5" fill="#fff"/></svg></div><div class="tl-lbl active">At Factory</div></div>
+            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">En Route to<br>China Port</div></div>
+            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">At China<br>Port</div></div>
+            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">En Route<br>to MY</div></div>
+            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">Port Klang</div></div>
+          </div></div>
+        <div class="ship-meta">
+          <div class="meta-item"><span class="meta-key">ETA CKD</span><span class="meta-val eta">TBC</span></div>
+          <div class="meta-item"><span class="meta-key">Size</span><span class="meta-val">55 ctns</span></div>
+          <div class="meta-item"><span class="meta-key">Total Cells</span><span class="meta-val">2,424</span></div>
+        </div>
+        <div class="ship-notes">Production in progress</div>
+        <button class="items-toggle" onclick="toggleItems(this)">
+          <span>7 SKUs · 2,424 cells total</span>
+          <svg class="toggle-arr" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="items-body">
+          <table class="items-tbl"><thead><tr><th>SKU</th><th>Customer / Notes</th><th>Qty</th></tr></thead>
+            <tbody>
+              <tr><td><span class="sku-badge">KAP 3</span></td><td>—</td><td>250</td></tr>
+              <tr><td><span class="sku-badge">KAP 5</span></td><td><div class="note-txt">Voltz Engineering - Medtronic = 87 cells</div></td><td>170</td></tr>
+              <tr><td><span class="sku-badge">KAP 15</span></td><td><div class="note-txt">Precious Power - LSS Beaufort = 174 cells</div></td><td>174</td></tr>
+              <tr><td><span class="sku-badge">KPX 140</span></td><td>—</td><td>70</td></tr>
+              <tr><td><span class="sku-badge">KPX 170</span></td><td><div class="note-txt">AOE - YTL 3.2</div></td><td>80</td></tr>
+              <tr><td><span class="sku-badge">KPX 190</span></td><td><div class="note-txt">AOE - YTL 3.2</div></td><td>1,520</td></tr>
+              <tr><td><span class="sku-badge">KPX 230</span></td><td><div class="note-txt">AOE - YTL 3.2 (4-Terminal)</div></td><td>160</td></tr>
+            </tbody></table>
+        </div>
+      </div>
   </div>
 
 </main>
@@ -978,40 +1069,45 @@ function exportPNG() {
 
 <script>
 const SHIPS = [
-  ['S#63','chip-arrived','En Route to MY','13 Nov 2026'],
   ['S#64','chip-transit','At China Port','TBC'],
   ['S#65','chip-factory','At Factory','TBC'],
   ['S#66','chip-factory','At Factory','TBC'],
-  ['S#67','chip-factory','At Factory','TBC']
+  ['S#67','chip-factory','At Factory','TBC'],
+  ['S#68','chip-factory','At Factory','TBC'],
+  ['S#69','chip-factory','At Factory','TBC'],
+  ['S#70','chip-factory','At Factory','TBC']
 ];
 const SKU_DATA = [
-  ['KAP 1', 2000, 0, 0, 0, 0, ''],
-  ['KAP 2', 2000, 0, 2000, 0, 2000, ''],
-  ['KAP 3', 1300, 0, 1500, 0, 0, 'Active - Intutive = 174 cells; G-Power = 174 cells; EPE - Sarawak = 174 cells; Others = 778 cells'],
-  ['KAP 4', 0, 700, 0, 1250, 0, 'Active - Intutive = 174 cells; Voltz - Medtronic = 87 cells; Precious Power = 96 cells; Others = 343 cells; Okiye - TF AMD = 174 cells; VOLTZ Engrg = 87; Bersy - NXP = 87 &amp; Others'],
-  ['KAP 5', 200, 0, 0, 0, 0, 'Carpeton - Vitagen = 87 cells; Lotus - NXP = 96 cells'],
-  ['KAP 6', 300, 0, 255, 0, 0, 'Active - TF AMD = 174 cells; Savelite = 87 cells; ASPL = 87 cells; Okiye = 168 cells'],
-  ['KAP 8', 0, 0, 335, 0, 0, 'Okiye - TF AMD = 174 cells; Greenbay - Micron = 174 &amp; Others'],
-  ['KAP 10', 0, 0, 0, 0, 205, 'KMN - Kuala Muda'],
-  ['KAP 15', 0, 0, 0, 174, 0, 'Okiye - TF AMD = 174 cells'],
-  ['KAP 25', 0, 174, 0, 0, 0, 'IT Usaha - Aims Cyberjaya'],
-  ['KAP 35', 174, 0, 0, 0, 0, 'CBH - Mega Steel, Banting'],
-  ['KAP 40', 0, 0, 0, 174, 0, 'Active Hi-Tech - TF AMD = 174 cells'],
-  ['KAP 50', 0, 0, 0, 0, 174, 'CBH - Rack DC - 2nd Lot = 174 cells'],
-  ['KAP 100', 0, 174, 0, 0, 0, 'CBH - MY08, Bridge DC banting'],
-  ['KPX 20', 420, 0, 840, 0, 315, ''],
-  ['KPX 30', 525, 315, 840, 0, 420, ''],
-  ['KPX 40', 525, 0, 0, 630, 315, ''],
-  ['KPX 50', 0, 315, 525, 0, 0, ''],
-  ['KPX 70', 0, 525, 0, 525, 105, ''],
-  ['KPX 100', 0, 0, 42, 0, 0, 'R&amp;K = 42 cells'],
-  ['KPX 120', 315, 0, 210, 0, 350, 'Scott &amp; English = 126 cells; HSP Power = 168 cells &amp; Others'],
-  ['KPX 140', 0, 105, 0, 210, 350, 'Express Mission - CDC Terengganu = 105 cells; Scott &amp; English = 126 cells; HSP Power = 189 cells &amp; Others'],
-  ['KPX 210', 0, 126, 0, 672, 0, 'SIME Darby Industrial; IT Usaha - AIMS, Cyberjaya = 672 cells (2Terminal)'],
-  ['L30P', 180, 0, 0, 0, 0, ''],
-  ['L150P', 0, 0, 0, 11, 0, 'Letrik Seri - Sg. Burung Spare Part'],
-  ['MFL 20', 0, 0, 348, 0, 0, 'EPE Power - N9'],
-  ['MFL 40', 0, 0, 87, 0, 0, 'EPE Power - N9']
+  ['KAP 1', 0, 0, 0, 0, 3000, 0, 0, ''],
+  ['KAP 2', 0, 2000, 0, 2000, 1750, 0, 0, ''],
+  ['KAP 3', 0, 1500, 0, 0, 1000, 0, 250, 'One Ocean - Sungai Rasau'],
+  ['KAP 4', 700, 0, 1250, 0, 750, 0, 0, 'Active - Intutive = 174 cells; Voltz - Medtronic = 87 cells; Precious Power = 96 cells; Others = 343 cells; Okiye - TF AMD = 174 cells; VOLTZ Engrg = 87; Bersy - NXP = 87 &amp; Others; One Ocean - Sungai Rasau'],
+  ['KAP 5', 0, 0, 0, 0, 0, 0, 170, 'Voltz Engineering - Medtronic = 87 cells'],
+  ['KAP 6', 0, 255, 0, 0, 261, 0, 0, 'ASPL = 87 cells; Okiye = 168 cells; ILR = 87 cells; EATON Open DC = 87 cells; CEC Infineon = 48 cells'],
+  ['KAP 8', 0, 335, 0, 0, 348, 0, 0, 'Okiye - TF AMD = 174 cells; Greenbay - Micron = 174 &amp; Others; CBH - Deep Source DC'],
+  ['KAP 10', 0, 0, 0, 205, 567, 0, 0, 'KMN - Kuala Muda; SK Power - Siliconware = 261 cells; Okiye - TF AMD = 48 cells; LEAPCO - Inisiatif = 174 cells'],
+  ['KAP 13', 0, 0, 0, 0, 175, 0, 0, 'Active - ZICHEN 33kV - 2nd Lot'],
+  ['KAP 15', 0, 0, 174, 0, 174, 0, 174, 'Okiye - TF AMD = 174 cells; Okiye - TF AMD, Penang; Precious Power - LSS Beaufort = 174 cells'],
+  ['KAP 25', 174, 0, 0, 0, 0, 0, 0, 'IT Usaha - Aims Cyberjaya'],
+  ['KAP 40', 0, 0, 174, 0, 0, 0, 0, 'Active Hi-Tech - TF AMD = 174 cells'],
+  ['KAP 50', 0, 0, 0, 174, 0, 0, 0, 'CBH - Rack DC - 2nd Lot = 174 cells'],
+  ['KAP 100', 174, 0, 0, 0, 0, 0, 0, 'CBH - MY08, Bridge DC banting'],
+  ['KPX 20', 0, 840, 0, 315, 0, 630, 0, ''],
+  ['KPX 30', 315, 840, 0, 420, 0, 840, 0, 'Express Mission = 399 cells'],
+  ['KPX 40', 0, 0, 630, 315, 0, 630, 0, ''],
+  ['KPX 50', 315, 525, 0, 0, 0, 525, 0, ''],
+  ['KPX 70', 525, 0, 525, 105, 0, 630, 0, 'Express Mission = 84 cells'],
+  ['KPX 100', 0, 42, 0, 0, 0, 0, 0, 'R&amp;K = 42 cells'],
+  ['KPX 120', 14, 210, 0, 350, 0, 0, 0, 'Free replacement; Scott &amp; English = 126 cells; HSP Power = 168 cells &amp; Others'],
+  ['KPX 130', 13, 0, 0, 0, 0, 0, 0, 'Free replacement'],
+  ['KPX 140', 105, 0, 210, 350, 0, 0, 70, 'Express Mission - CDC Terengganu = 105 cells; Scott &amp; English = 126 cells; HSP Power = 189 cells &amp; Others'],
+  ['KPX 170', 0, 0, 0, 0, 0, 0, 80, 'AOE - YTL 3.2'],
+  ['KPX 190', 0, 0, 0, 0, 0, 960, 1520, 'AOE - YTL 3.2'],
+  ['KPX 210', 126, 0, 672, 0, 0, 0, 0, 'SIME Darby Industrial; IT Usaha - AIMS, Cyberjaya = 672 cells (2Terminal)'],
+  ['KPX 230', 0, 0, 0, 0, 0, 0, 160, 'AOE - YTL 3.2 (4-Terminal)'],
+  ['L150P', 0, 0, 11, 0, 0, 0, 0, 'Letrik Seri - Sg. Burung Spare Part'],
+  ['MFL 20', 0, 348, 0, 0, 0, 0, 0, 'EPE Power - N9'],
+  ['MFL 40', 0, 87, 0, 0, 0, 0, 0, 'EPE Power - N9']
 ];
 
 // ── Item expand/collapse ───────────────────────────────────

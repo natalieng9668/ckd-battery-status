@@ -634,7 +634,7 @@ function exportPNG() {
       <div class="report-label">Inbound Shipment Report</div>
       <div class="report-title">CKD China Battery Shipment Status</div>
       <div class="report-meta">
-        <span class="meta-chip">Updated <strong>21 Dec 2026</strong></span>
+        <span class="meta-chip">Updated <strong>22 Dec 2026</strong></span>
         <span class="meta-chip"><strong>7</strong> Active Shipments</span>
         <span class="meta-chip"><strong>32,357</strong> Units in Pipeline</span>
       </div>
@@ -696,12 +696,12 @@ function exportPNG() {
           <th rowspan="2" class="matrix-notes-hdr">Customer / Notes</th>
         </tr>
         <tr class="matrix-hdr-sub">
-            <th class="ship-col transit-col">
+            <th class="ship-col arrived-col">
               <div class="scol-id">S#64</div>
-              <div class="scol-status transit-lbl">At China Port</div>
+              <div class="scol-status arrived-lbl">En Route to MY</div>
               <div class="scol-date-row"><span class="scol-date-label">PO Ref.</span><span class="scol-date-val">CKD 2026-14</span></div>
               <div class="scol-date-row"><span class="scol-date-label">Fac Ready</span><span class="scol-date-val">28 Nov 2026</span></div>
-              <div class="scol-date-row"><span class="scol-date-label">Vessel ETD</span><span class="scol-date-val">20 Dec 2026</span></div>
+              <div class="scol-date-row"><span class="scol-date-label">Vessel ETD</span><span class="scol-date-val">18 Dec 2026</span></div>
               <div class="scol-date-row"><span class="scol-date-label">ETA Port KL</span><span class="scol-date-val">TBC</span></div>
               <div class="scol-date-row scol-date-eta"><span class="scol-date-label">ETA CKD</span><span class="scol-date-val">TBC</span></div>
             </th>
@@ -784,17 +784,17 @@ function exportPNG() {
 
   <div class="ships-grid">
 
-      <div class="ship-card status-transit">
+      <div class="ship-card status-arrived">
         <div class="ship-head">
           <div><div class="ship-id">S#64</div><div class="ship-po">CKD 2026-14</div></div>
-          <span class="status-pill transit">At China port</span>
+          <span class="status-pill arrived">En Route to Malaysia</span>
         </div>
         <div class="tl-wrap"><div class="tl">
-            <div class="tl-track"><div class="tl-fill" style="width:66%"></div></div>
+            <div class="tl-track"><div class="tl-fill" style="width:90%"></div></div>
             <div class="tl-step"><div class="tl-dot done"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tl-lbl done">At Factory</div></div>
             <div class="tl-step"><div class="tl-dot done"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tl-lbl done">En Route to<br>China Port</div></div>
-            <div class="tl-step"><div class="tl-dot active"><svg viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="2.5" fill="#fff"/></svg></div><div class="tl-lbl active">At China<br>Port</div></div>
-            <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">En Route<br>to MY</div></div>
+            <div class="tl-step"><div class="tl-dot done"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tl-lbl done">At China<br>Port</div></div>
+            <div class="tl-step"><div class="tl-dot active"><svg viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="2.5" fill="#fff"/></svg></div><div class="tl-lbl active">En Route<br>to MY</div></div>
             <div class="tl-step"><div class="tl-dot "></div><div class="tl-lbl ">Port Klang</div></div>
           </div></div>
         <div class="ship-meta">
@@ -802,7 +802,7 @@ function exportPNG() {
           <div class="meta-item"><span class="meta-key">Size</span><span class="meta-val">56 ctns</span></div>
           <div class="meta-item"><span class="meta-key">Total Cells</span><span class="meta-val">2,461</span></div>
         </div>
-        <div class="ship-notes">Vessel ETD 20 Dec 2026</div>
+        <div class="ship-notes">Vessel ETD 18 Dec 2026</div>
         <button class="items-toggle" onclick="toggleItems(this)">
           <span>10 SKUs · 2,461 cells total</span>
           <svg class="toggle-arr" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -892,14 +892,14 @@ function exportPNG() {
           <table class="items-tbl"><thead><tr><th>SKU</th><th>Customer / Notes</th><th>Qty</th></tr></thead>
             <tbody>
               <tr><td><span class="sku-badge">KAP 15</span></td><td><div class="note-txt">Okiye - TF AMD = 174 cells</div></td><td>174</td></tr>
+              <tr><td><span class="sku-badge">KAP 2</span></td><td>—</td><td>500</td></tr>
+              <tr><td><span class="sku-badge">KAP 3</span></td><td>—</td><td>750</td></tr>
+              <tr><td><span class="sku-badge">KPX 120</span></td><td>—</td><td>350</td></tr>
               <tr><td><span class="sku-badge">KPX 210</span></td><td><div class="note-txt">IT Usaha - AIMS, Cyberjaya = 672 cells (2Terminal); Added on PI, not on order form</div></td><td>792</td></tr>
+              <tr><td><span class="sku-badge">KPX 30</span></td><td>—</td><td>420</td></tr>
               <tr><td><span class="sku-badge">KPX 40</span></td><td>—</td><td>945</td></tr>
               <tr><td><span class="sku-badge">KPX 70</span></td><td>—</td><td>525</td></tr>
               <tr><td><span class="sku-badge">L150P</span></td><td><div class="note-txt">Letrik Seri - Sg. Burung Spare Part</div></td><td>11</td></tr>
-              <tr><td><span class="sku-badge">KPX 30</span></td><td>—</td><td>420</td></tr>
-              <tr><td><span class="sku-badge">KPX 120</span></td><td>—</td><td>350</td></tr>
-              <tr><td><span class="sku-badge">KAP 3</span></td><td>—</td><td>750</td></tr>
-              <tr><td><span class="sku-badge">KAP 2</span></td><td>—</td><td>500</td></tr>
             </tbody></table>
         </div>
       </div>
@@ -1067,7 +1067,7 @@ function exportPNG() {
 
 <script>
 const SHIPS = [
-  ['S#64','chip-transit','At China Port','TBC'],
+  ['S#64','chip-arrived','En Route to MY','TBC'],
   ['S#65','chip-factory','At Factory','TBC'],
   ['S#66','chip-factory','At Factory','TBC'],
   ['S#67','chip-factory','At Factory','TBC'],

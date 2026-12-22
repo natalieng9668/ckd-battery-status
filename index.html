@@ -279,10 +279,10 @@ const REPORT = {
    "id": "S#65",
    "po": "CKD 2026-13,15,16",
    "cartons": "59",
-   "status": "Production in progress",
-   "stage": 1,
+   "status": "At China Port",
+   "stage": 3,
    "fac": "15 Dec 2026",
-   "etd": "",
+   "etd": "26 Dec 2026",
    "vessel": "",
    "eta_port": "",
    "eta_wh": "",
@@ -294,10 +294,10 @@ const REPORT = {
    "id": "S#66",
    "po": "CKD 2026-15,16",
    "cartons": "55",
-   "status": "Production in progress",
-   "stage": 1,
+   "status": "At China Port",
+   "stage": 3,
    "fac": "18 Dec 2026",
-   "etd": "",
+   "etd": "27 Dec 2026",
    "vessel": "",
    "eta_port": "",
    "eta_wh": "",
@@ -311,8 +311,8 @@ const REPORT = {
    "cartons": "51",
    "status": "Production in progress",
    "stage": 1,
-   "fac": "24 Dec 2026",
-   "etd": "",
+   "fac": "6 Jan 2027",
+   "etd": "15 Jan 2027",
    "vessel": "",
    "eta_port": "",
    "eta_wh": "",
@@ -986,9 +986,9 @@ function norm(s){ return String(s||'').toLowerCase().replace(/\s+/g,''); }
 function when(s){
   // main "when" line + hint, in plain words
   if(s.stage>=5) return {k:'Status', v:'At Port Klang', tbc:false, hint: s.eta_wh ? 'ETA CKD '+s.eta_wh : 'Delivery to CKD date TBC'};
-  if(s.eta_wh) return {k:'ETA CKD', v:s.eta_wh, tbc:false, hint: s.eta_port ? 'Port Klang '+s.eta_port : (s.etd ? 'Sailed '+s.etd : '')};
+  if(s.eta_wh) return {k:'ETA CKD', v:s.eta_wh, tbc:false, hint: s.eta_port ? 'Port Klang '+s.eta_port : (s.etd ? (s.stage>=4?'Sailed ':'Planned sailing ')+s.etd : '')};
   if(s.eta_port) return {k:'ETA CKD', v:'TBC', tbc:true, hint:'Port Klang '+s.eta_port};
-  if(s.etd) return {k:'ETA CKD', v:'TBC', tbc:true, hint:'Left China '+s.etd};
+  if(s.etd) return {k:'ETA CKD', v:'TBC', tbc:true, hint:(s.stage>=4?'Left China ':'Planned sailing ')+s.etd};
   return {k:'ETA CKD', v:'TBC', tbc:true, hint: s.fac ? 'Factory ready '+s.fac : 'Factory date TBC'};
 }
 
@@ -1122,7 +1122,7 @@ function renderShipments(rows){
       '<div class="pcard-head"><div class="pcard-id">'+esc(s.id)+'</div><span class="chip st'+s.stage+'">'+esc(STAGES[s.stage-1])+'</span>'+
       '<div class="kv"><span>ETA CKD</span><b class="'+(s.eta_wh?'':'tbc')+'">'+esc(s.eta_wh||'TBC')+'</b></div>'+
       '<div class="kv"><span>Factory ready</span><b class="'+(s.fac?'':'tbc')+'">'+esc(s.fac||'TBC')+'</b></div>'+
-      '<div class="kv"><span>Left China (ETD)</span><b class="'+(s.etd?'':'tbc')+'">'+esc(s.etd||'TBC')+'</b></div>'+
+      '<div class="kv"><span>'+(s.stage>=4?'Left China (ETD)':'Planned sailing')+'</span><b class="'+(s.etd?'':'tbc')+'">'+esc(s.etd||'TBC')+'</b></div>'+
       '<div class="kv"><span>ETA Port Klang</span><b class="'+(s.eta_port?'':'tbc')+'">'+esc(s.eta_port||'TBC')+'</b></div>'+
       (s.vessel?'<div class="kv"><span>Vessel</span><b>'+esc(s.vessel)+'</b></div>':'')+
       '<div class="kv"><span>Size</span><b>'+esc(s.cartons||'—')+' ctns · '+n(s.total)+' cells</b></div>'+

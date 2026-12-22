@@ -12,6 +12,7 @@
   --s2:#1D4ED8; --s2-bg:#DBEAFE;   /* moving to / at China port */
   --s4:#0F766E; --s4-bg:#CCFBF1;   /* sailing to Malaysia */
   --s5:#15803D; --s5-bg:#DCFCE7;   /* at Port Klang / arrived */
+  --s6:#334155; --s6-bg:#E2E8F0;   /* at CKD warehouse */
   --font:'Aptos','Segoe UI',Arial,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -36,9 +37,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--dark);font-size:15
 .main{max-width:1280px;margin:0 auto;padding:28px 40px 64px}
 
 /* section title */
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:12px}
 .sec-title{font-size:20px;font-weight:800;color:var(--blue)}
-.sec-sub{font-size:13px;color:var(--grey);margin-bottom:18px}
+.sec-help{font-size:12px;color:var(--grey)}
+.sec-help b{color:var(--dark)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--grey)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
@@ -47,14 +49,14 @@ body{font-family:var(--font);background:var(--bg);color:var(--dark);font-size:15
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .chip::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
 .st1{color:var(--s1);background:var(--s1-bg)} .st2,.st3{color:var(--s2);background:var(--s2-bg)}
-.st4{color:var(--s4);background:var(--s4-bg)} .st5{color:var(--s5);background:var(--s5-bg)}
+.st4{color:var(--s4);background:var(--s4-bg)} .st5{color:var(--s5);background:var(--s5-bg)} .st6{color:var(--s6);background:var(--s6-bg)}
 
 /* shipment cards */
 .ship-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-bottom:26px}
 .scard{display:flex;flex-direction:column;justify-content:flex-start;background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--rule);border-radius:10px;padding:12px 14px 12px;cursor:pointer;transition:box-shadow .15s,transform .15s,border-color .15s;position:relative;text-align:left;font:inherit;color:inherit}
 .scard:hover{box-shadow:0 6px 20px rgba(0,59,142,.10);transform:translateY(-1px)}
 .scard.sel{outline:3px solid var(--orange);outline-offset:-1px}
-.scard.b1{border-top-color:var(--s1)} .scard.b2,.scard.b3{border-top-color:var(--s2)} .scard.b4{border-top-color:var(--s4)} .scard.b5{border-top-color:var(--s5)}
+.scard.b1{border-top-color:var(--s1)} .scard.b2,.scard.b3{border-top-color:var(--s2)} .scard.b4{border-top-color:var(--s4)} .scard.b5{border-top-color:var(--s5)} .scard.b6{border-top-color:var(--s6)}
 .scard-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .scard-id{font-size:20px;font-weight:800;color:var(--blue);letter-spacing:-.02em}
 .scard-po{font-size:11px;color:var(--muted);margin-top:1px}
@@ -69,6 +71,38 @@ body{font-family:var(--font);background:var(--bg);color:var(--dark);font-size:15
 .scard-figs strong{color:var(--dark);font-size:13px}
 .scard-note{margin-top:7px;font-size:11px;color:#9A3412;background:#FFF7ED;border-radius:5px;padding:4px 7px;line-height:1.35}
 .next-tag{position:absolute;top:-10px;right:10px;background:var(--orange);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+
+/* journey map */
+.journey-box{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px 18px 18px;margin-bottom:22px}
+.journey-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.journey-title b{font-size:15px;color:var(--dark)}
+.journey-title span{font-size:12px;color:var(--muted)}
+.journey-scroll{overflow-x:auto}
+.journey{display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));min-width:800px;position:relative;padding-top:8px}
+.journey::before{content:'';position:absolute;top:35px;left:8.33%;right:8.33%;height:4px;border-radius:2px;
+  background:linear-gradient(90deg,#CBD5E1 0 40%,#7DD3FC 40% 80%,#CBD5E1 80%)}
+.jstop{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:0 6px}
+.jicon{width:58px;height:58px;border-radius:50%;background:#F1F5F9;border:3px solid #fff;box-shadow:0 0 0 2px #E2E8F0;display:flex;align-items:center;justify-content:center;color:#94A3B8;position:relative;z-index:1}
+.jicon svg{width:28px;height:28px}
+.jstop.has .jicon{background:var(--c);color:#fff;box-shadow:0 0 0 3px var(--c),0 4px 14px rgba(0,0,0,.12)}
+.jcount{position:absolute;top:-6px;right:-6px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;min-width:22px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.jname{margin-top:8px;font-size:13px;font-weight:800;color:var(--dark)}
+.jsub{font-size:11px;color:var(--muted);margin-bottom:8px}
+.jnone{font-size:11px;color:#CBD5E1;margin-top:2px}
+.jchip{display:block;width:100%;max-width:168px;margin-top:6px;border:1.5px solid var(--rule);border-left:4px solid var(--c);border-radius:8px;background:#fff;padding:5px 8px;text-align:left;cursor:pointer;font:inherit}
+.jchip:hover{border-color:var(--c);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.jchip.sel{outline:3px solid var(--orange);outline-offset:-1px}
+.jc1{display:flex;align-items:center;gap:5px}
+.jchip b{font-size:14px;color:var(--blue);line-height:1.2}
+.jnext{font-style:normal;background:var(--orange);color:#fff;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:999px}
+.jnote{font-style:normal;margin-left:auto;width:16px;height:16px;border-radius:50%;background:#FFEDD5;color:#C2410C;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:help}
+.jeta{color:var(--dark)!important}.jeta strong{font-weight:800}
+.jfig{color:var(--muted)!important}
+.jchip i{font-style:normal;font-size:11px;color:var(--grey);display:block;line-height:1.3}
+.jswipe{display:none;font-size:11px;color:var(--muted);margin:-6px 0 8px}
+@media(max-width:760px){.jswipe{display:block}}
+.jbar{height:5px;background:#E0F2FE;border-radius:3px;margin-top:5px;overflow:hidden}
+.jbar u{display:block;height:100%;background:#0284C7;border-radius:3px}
 
 /* toolbar */
 .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -101,7 +135,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--dark);font-size:15
 .mtbl thead th.note-h{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle;min-width:240px}
 .mtbl thead th.tot-h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle;background:#1A202C}
 .mtbl thead th.sh{min-width:90px;cursor:pointer;border-top:4px solid transparent}
-.mtbl thead th.sh.b1{border-top-color:#F59E0B} .mtbl thead th.sh.b2,.mtbl thead th.sh.b3{border-top-color:#60A5FA} .mtbl thead th.sh.b4{border-top-color:#2DD4BF} .mtbl thead th.sh.b5{border-top-color:#4ADE80}
+.mtbl thead th.sh.b1{border-top-color:#F59E0B} .mtbl thead th.sh.b2,.mtbl thead th.sh.b3{border-top-color:#60A5FA} .mtbl thead th.sh.b4{border-top-color:#2DD4BF} .mtbl thead th.sh.b5{border-top-color:#4ADE80} .mtbl thead th.sh.b6{border-top-color:#CBD5E1}
 .mtbl thead th.sh.sel{background:#7C2D12}
 .sh-id{font-size:15px;font-weight:800}
 .sh-st{font-size:10px;font-weight:600;color:rgba(255,255,255,.75);margin-top:1px;white-space:nowrap}
@@ -130,7 +164,7 @@ mark{background:#FEF08A;color:inherit;border-radius:2px;padding:0 1px}
 /* by shipment view */
 .plist{display:grid;gap:14px}
 .pcard{background:#fff;border:1px solid var(--rule);border-left:5px solid var(--rule);border-radius:10px;overflow:hidden}
-.pcard.b1{border-left-color:var(--s1)} .pcard.b2,.pcard.b3{border-left-color:var(--s2)} .pcard.b4{border-left-color:var(--s4)} .pcard.b5{border-left-color:var(--s5)}
+.pcard.b1{border-left-color:var(--s1)} .pcard.b2,.pcard.b3{border-left-color:var(--s2)} .pcard.b4{border-left-color:var(--s4)} .pcard.b5{border-left-color:var(--s5)} .pcard.b6{border-left-color:var(--s6)}
 .pcard-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 18px;border-bottom:1px solid var(--rule-soft)}
 .pcard-id{font-size:22px;font-weight:800;color:var(--blue)}
 .kv{display:flex;flex-direction:column}
@@ -147,6 +181,8 @@ mark{background:#FEF08A;color:inherit;border-radius:2px;padding:0 1px}
 .track div.now::before{background:linear-gradient(90deg,var(--dark) 50%,var(--rule-soft) 50%)}
 .track div.now::after{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 4px rgba(249,115,22,.2)}
 .track div:first-child::before{left:50%} .track div:last-child::before{right:50%}
+.track small{display:block;font-size:10.5px;font-weight:600;color:var(--grey);margin-top:1px}
+.track small.est{color:var(--muted);font-style:italic}
 .pnote{margin:8px 18px 0;font-size:12px;color:#9A3412;background:#FFF7ED;border-radius:6px;padding:6px 10px}
 .ptbl{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 4px}
 .ptbl th{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:left;padding:6px 18px;border-bottom:1px solid var(--rule)}
@@ -209,16 +245,12 @@ mark{background:#FEF08A;color:inherit;border-radius:2px;padding:0 1px}
 
   <div class="sec-head">
     <div class="sec-title">Incoming Detail — by Shipment</div>
-    <div class="legend">
-      <span><i style="background:var(--s1)"></i>At factory</span>
-      <span><i style="background:var(--s2)"></i>To / at China port</span>
-      <span><i style="background:var(--s4)"></i>Sailing to Malaysia</span>
-      <span><i style="background:var(--s5)"></i>At Port Klang</span>
-    </div>
+    <div class="sec-help">Click a shipment to see only its stock · <b>TBC</b> = date not confirmed yet · <b>(est.)</b> = estimated</div>
   </div>
-  <div class="sec-sub">Each card is one shipment, earliest first. <b>ETA CKD</b> is when stock reaches our warehouse; <b>TBC</b> means the date is not confirmed yet. Click a card to see only that shipment.</div>
 
-  <div class="ship-strip" id="strip"></div>
+  <div class="journey-box">
+    <div class="jswipe">Swipe sideways to see all stops →</div><div class="journey-scroll"><div class="journey" id="journey"></div></div>
+  </div>
 
   <div class="toolbar">
     <div class="tabs" role="tablist">
@@ -271,6 +303,8 @@ const REPORT = {
    "vessel": "MSC DEVIKA IV V.HB650A",
    "eta_port": "28 Dec 2026 (est.)",
    "eta_wh": "4 Jan 2027 (est.)",
+   "etd_iso": "2026-12-18",
+   "eta_port_iso": "2026-12-28",
    "remark": "ETA IS ESTIMATED (USUAL 10 DAYS SAILING FROM SHANGHAI). INCL. FOC FREE REPLACEMENT: KPX120 x14 + KPX130 x13 (CTN 6)",
    "total": 2461,
    "nsku": 10
@@ -286,6 +320,8 @@ const REPORT = {
    "vessel": "",
    "eta_port": "",
    "eta_wh": "",
+   "etd_iso": "2026-12-26",
+   "eta_port_iso": "",
    "remark": "INCL. 2 CTNS -250CELLS KAP3 FROM SHIPMENT 62; Final packing list reshuffled items between S#65-67 (Inv HM20261116001)",
    "total": 7904,
    "nsku": 11
@@ -301,6 +337,8 @@ const REPORT = {
    "vessel": "",
    "eta_port": "",
    "eta_wh": "",
+   "etd_iso": "2026-12-27",
+   "eta_port_iso": "",
    "remark": "",
    "total": 4467,
    "nsku": 9
@@ -316,6 +354,8 @@ const REPORT = {
    "vessel": "",
    "eta_port": "",
    "eta_wh": "",
+   "etd_iso": "2027-01-15",
+   "eta_port_iso": "",
    "remark": "",
    "total": 2861,
    "nsku": 6
@@ -331,6 +371,8 @@ const REPORT = {
    "vessel": "",
    "eta_port": "",
    "eta_wh": "",
+   "etd_iso": "",
+   "eta_port_iso": "",
    "remark": "",
    "total": 8025,
    "nsku": 9
@@ -346,6 +388,8 @@ const REPORT = {
    "vessel": "",
    "eta_port": "",
    "eta_wh": "",
+   "etd_iso": "",
+   "eta_port_iso": "",
    "remark": "",
    "total": 4215,
    "nsku": 6
@@ -361,6 +405,8 @@ const REPORT = {
    "vessel": "",
    "eta_port": "",
    "eta_wh": "",
+   "etd_iso": "",
+   "eta_port_iso": "",
    "remark": "",
    "total": 2424,
    "nsku": 7
@@ -972,7 +1018,7 @@ const REPORT = {
 (function(){
 'use strict';
 var R = REPORT, SH = R.ships, SK = R.skus;
-var STAGES = ['At factory','To China port','At China port','Sailing to MY','At Port Klang'];
+var STAGES = ['At factory','To China port','At China port','Sailing to MY','At Port Klang','At CKD'];
 var state = { q:'', fam:'All', ship:null, view:'sku' };
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -997,30 +1043,54 @@ document.getElementById('f-upd').textContent = R.updated;
 document.getElementById('m-ships').textContent = SH.length;
 document.getElementById('m-cells').textContent = n(SH.reduce(function(a,s){return a+s.total;},0));
 
-/* ── shipment cards ── */
-(function(){
+/* ── journey map ── */
+var ICON={
+ 1:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M12 17h2M17 17h1"/></svg>',
+ 2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2" fill="#fff"/><circle cx="17" cy="18" r="2" fill="#fff"/></svg>',
+ 3:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 21V3M6 4h14M17 4v5M3 21h18"/><path d="M14 9h6v4h-6zM9 15h12v6H9z"/></svg>',
+ 4:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 14h18l-3 5H6z"/><path d="M6 14V9h8v5M14 11h4v3M9 6h2v3"/><path d="M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1" stroke-linecap="round"/></svg>',
+ 5:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8 10h8"/></svg>',
+ 6:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 21V9l9-5 9 5v12z"/><path d="M7 21v-8h10v8M7 16h10"/></svg>'};
+var STOPS=[[1,'Factory','Production'],[2,'Truck to port','Factory → China port'],[3,'China port','Waiting to sail'],
+           [4,'At sea','China → Malaysia'],[5,'Port Klang','Customs & truck to CKD'],[6,'CKD warehouse','Received']];
+var CVAR={1:'var(--s1)',2:'var(--s2)',3:'var(--s2)',4:'var(--s4)',5:'var(--s5)',6:'var(--s6)'};
+function dayN(isoStr){ var p=isoStr.split('-'); return Date.UTC(+p[0],+p[1]-1,+p[2])/864e5; }
+function sd(x){ return String(x||'').replace(/ (\d{4})/,''); }
+function chipInfo(s){
+  if(s.stage===1) return s.fac ? 'Factory ready '+sd(s.fac) : (s.status||'In production');
+  if(s.stage===2) return s.etd ? 'Sails '+sd(s.etd) : 'On the way to port';
+  if(s.stage===3) return s.etd ? 'Sails '+sd(s.etd)+' (planned)' : 'Sailing date TBC';
+  if(s.stage===4) return 'Port Klang '+(sd(s.eta_port)||'TBC');
+  if(s.stage===5) return 'At CKD '+(sd(s.eta_wh)||'TBC');
+  return s.eta_wh ? 'Arrived '+sd(s.eta_wh) : 'Arrived';
+}
+function seaBar(s){
+  if(s.stage!==4 || !s.etd_iso || !s.eta_port_iso) return '';
+  var now=new Date(), today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5;
+  var a=dayN(s.etd_iso), b=dayN(s.eta_port_iso); if(b<=a) return '';
+  var d=Math.max(0,Math.min(b-a,today-a)), pct=Math.round(d/(b-a)*100), left=b-a-d;
+  return '<div class="jbar"><u style="width:'+pct+'%"></u></div><i>'+(left>0?'Day '+d+' of ~'+(b-a)+' · '+left+' to go':'Due at Port Klang')+'</i>';
+}
+function renderJourney(){
   var h='';
-  SH.forEach(function(s,i){
-    var w=when(s), steps='';
-    for(var k=1;k<=5;k++) steps+='<b class="'+(k<=s.stage?'on':'')+'"></b>';
-    h+='<button type="button" class="scard b'+s.stage+'" data-i="'+i+'">'+
-      (i===0?'<span class="next-tag">Next</span>':'')+
-      '<div class="scard-top"><div><div class="scard-id">'+esc(s.id)+'</div><div class="scard-po">'+esc(s.po)+'</div></div>'+
-      '<span class="chip st'+s.stage+'">'+esc(STAGES[s.stage-1])+'</span></div>'+
-      '<div class="steps st'+s.stage+'" style="background:none">'+steps+'</div>'+
-      '<div class="scard-when-k">'+esc(w.k)+'</div>'+
-      '<div class="scard-when'+(w.tbc?' tbc':'')+'">'+esc(w.v)+'</div>'+
-      (w.hint?'<div class="scard-hint">'+esc(w.hint)+'</div>':'')+
-      '<div class="scard-figs"><span><strong>'+n(s.total)+'</strong> cells</span><span><strong>'+esc(s.cartons||'—')+'</strong> ctns</span><span><strong>'+s.nsku+'</strong> models</span></div>'+
-      (s.remark?'<div class="scard-note">'+esc(s.remark)+'</div>':'')+
-      '</button>';
+  STOPS.forEach(function(st){
+    var here=SH.map(function(s,i){return [s,i];}).filter(function(x){return x[0].stage===st[0];});
+    h+='<div class="jstop'+(here.length?' has':'')+'" style="--c:'+CVAR[st[0]]+'"><div class="jicon">'+ICON[st[0]]+
+       (here.length?'<span class="jcount">'+here.length+'</span>':'')+'</div><div class="jname">'+st[1]+'</div><div class="jsub">'+st[2]+'</div>';
+    if(!here.length) h+='<div class="jnone">None now</div>';
+    here.forEach(function(x){ var s=x[0];
+      h+='<button type="button" class="jchip'+(state.ship===x[1]?' sel':'')+'" data-i="'+x[1]+'" title="'+esc(s.status)+'"><span class="jc1"><b>'+esc(s.id)+'</b>'+(x[1]===0?'<em class="jnext">Next</em>':'')+(s.remark?'<em class="jnote" title="'+esc(s.remark)+'">i</em>':'')+'</span>'+
+        '<i>'+esc(chipInfo(s))+'</i>'+
+        (s.eta_wh&&s.stage<5?'<i class="jeta">ETA CKD <strong>'+esc(sd(s.eta_wh))+'</strong></i>':'')+
+        '<i class="jfig">'+n(s.total)+' cells · '+esc(s.cartons||'—')+' ctns</i></button>';
+    });
+    h+='</div>';
   });
-  var el=document.getElementById('strip'); el.innerHTML=h;
-  el.addEventListener('click',function(e){
-    var c=e.target.closest('.scard'); if(!c) return;
-    var i=+c.dataset.i; state.ship = (state.ship===i?null:i); render();
-  });
-})();
+  var el=document.getElementById('journey'); el.innerHTML=h;
+}
+document.getElementById('journey').addEventListener('click',function(e){
+  var c=e.target.closest('.jchip'); if(!c) return; var i=+c.dataset.i; state.ship=(state.ship===i?null:i); render();
+});
 
 /* ── family buttons ── */
 (function(){
@@ -1059,7 +1129,7 @@ function rowMatches(r){
 function visibleRows(){ return SK.filter(rowMatches); }
 
 function render(){
-  document.querySelectorAll('.scard').forEach(function(c){ c.classList.toggle('sel', state.ship!==null && +c.dataset.i===state.ship); });
+  renderJourney();
   document.getElementById('view-sku').hidden = state.view!=='sku';
   document.getElementById('view-ship').hidden = state.view!=='ship';
   var rows=visibleRows();
@@ -1111,7 +1181,9 @@ function renderShipments(rows){
     var items=SK.filter(function(r){return keep[r.sku] && r.qty[i];});
     if(!items.length && (state.q||state.fam!=='All')) return;
     var w=when(s), tr='';
-    STAGES.forEach(function(lbl,k){ var c=(k+1<s.stage)?'done':(k+1===s.stage?'now':''); tr+='<div class="'+c+'">'+esc(lbl)+'</div>'; });
+    var TD={1:s.fac?'Ready '+s.fac:'',3:(s.stage<4&&s.etd)?'Sails '+s.etd:'',4:(s.stage>=4&&s.etd)?'Sailed '+s.etd:'',5:s.eta_port||'',6:s.eta_wh||''};
+    STAGES.forEach(function(lbl,k){ var c=(k+1<s.stage)?'done':(k+1===s.stage?'now':''); var d=TD[k+1]||'';
+      tr+='<div class="'+c+'">'+esc(lbl)+(d?'<small class="'+(/est\.|Sails/.test(d)?'est':'')+'">'+esc(d)+'</small>':'')+'</div>'; });
     var sum=0, body='';
     items.forEach(function(r){
       sum+=r.qty[i];
@@ -1160,7 +1232,7 @@ function exportPNG(){
     function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h);}
     function txt(s,x,y,size,col,al,b){ctx.font=(b?'bold ':'')+size+'px '+F;ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.fillText(String(s),x,y);}
     function pill(s,cx,y,h,bg,col,size){ctx.font='bold '+size+'px '+F;var w=Math.max(ctx.measureText(s).width+12,40);rect(cx-w/2,y,w,h,bg);txt(s,cx,y+h/2+size/2-1,size,col,'center',true);}
-    var SC={1:'#F59E0B',2:'#60A5FA',3:'#60A5FA',4:'#2DD4BF',5:'#4ADE80'};
+    var SC={1:'#F59E0B',2:'#60A5FA',3:'#60A5FA',4:'#2DD4BF',5:'#4ADE80',6:'#CBD5E1'};
     rect(0,0,W,H,'#F0F4F8');
     txt('CKD China Battery — Incoming Detail by Shipment',PAD,PAD+18,16,'#003B8E','left',true);
     txt('Updated '+R.updated+(state.ship!==null?' · '+SH[state.ship].id+' only':'')+(state.q?' · search: '+state.q:'')+(state.fam!=='All'?' · '+state.fam:''),PAD,PAD+34,11,'#4A5568','left',false);

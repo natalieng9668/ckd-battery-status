@@ -316,13 +316,13 @@ const REPORT = {
    "status": "At China Port",
    "stage": 3,
    "fac": "15 Dec 2026",
-   "etd": "26 Dec 2026",
+   "etd": "",
    "vessel": "",
    "eta_port": "",
    "eta_wh": "",
-   "etd_iso": "2026-12-26",
+   "etd_iso": "",
    "eta_port_iso": "",
-   "remark": "INCL. 2 CTNS -250CELLS KAP3 FROM SHIPMENT 62; Final packing list reshuffled items between S#65-67 (Inv HM20261116001)",
+   "remark": "SAILING DELAYED, NEW DATE TBC (WAS PLANNED 26-DEC-2026). INCL. 2 CTNS -250CELLS KAP3 FROM SHIPMENT 62; Final packing list reshuffled items between S#65-67 (Inv HM20261116001)",
    "total": 7904,
    "nsku": 11
   },
@@ -333,13 +333,13 @@ const REPORT = {
    "status": "At China Port",
    "stage": 3,
    "fac": "18 Dec 2026",
-   "etd": "27 Dec 2026",
+   "etd": "",
    "vessel": "",
    "eta_port": "",
    "eta_wh": "",
-   "etd_iso": "2026-12-27",
+   "etd_iso": "",
    "eta_port_iso": "",
-   "remark": "",
+   "remark": "SAILING DELAYED, NEW DATE TBC (WAS PLANNED 27-DEC-2026).",
    "total": 4467,
    "nsku": 9
   },
@@ -1059,7 +1059,7 @@ function sd(x){ return String(x||'').replace(/ (\d{4})/,''); }
 function chipInfo(s){
   if(s.stage===1) return s.fac ? 'Factory ready '+sd(s.fac) : (s.status||'In production');
   if(s.stage===2) return s.etd ? 'Sails '+sd(s.etd) : 'On the way to port';
-  if(s.stage===3) return s.etd ? 'Sails '+sd(s.etd)+' (planned)' : 'Sailing date TBC';
+  if(s.stage===3) return s.etd ? 'Sails '+sd(s.etd)+' (planned)' : (/delayed/i.test(s.remark||'') ? 'Delayed, new date TBC' : 'Sailing date TBC');
   if(s.stage===4) return 'Port Klang '+(sd(s.eta_port)||'TBC');
   if(s.stage===5) return 'At CKD '+(sd(s.eta_wh)||'TBC');
   return s.eta_wh ? 'Arrived '+sd(s.eta_wh) : 'Arrived';
